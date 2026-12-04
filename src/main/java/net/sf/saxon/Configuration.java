@@ -1374,7 +1374,7 @@ public class Configuration implements SourceResolver {
         }
     }
 
-    public BuiltInFunctionSet getXQueryUpdateFunctionSet() {
+    public BuiltInFunctionSet getXQueryUpdateFunctionSet(int version) {
         return null;
     }
 
@@ -4204,7 +4204,18 @@ public class Configuration implements SourceResolver {
         } else {
             switch (code) {
                 case FeatureCode.ALLOWED_PROTOCOLS:
-                    protocolRestrictor = new ProtocolRestrictor((String) value);
+                    String suppliedValue = (String) value;
+                    String protocols;
+                    if (suppliedValue != null) {
+                        protocols = switch (suppliedValue) {
+                            case "#none" -> "";
+                            case "" -> "";
+                            default -> suppliedValue;
+                        };
+                    } else {
+                        protocols = "";
+                    }
+                    protocolRestrictor = new ProtocolRestrictor(protocols);
                     final ResourceResolver existing = getResourceResolver();
                     setResourceResolver(protocolRestrictor.asResourceResolver(existing));
                     break;

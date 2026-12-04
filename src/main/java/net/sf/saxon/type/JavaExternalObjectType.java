@@ -143,6 +143,7 @@ public class JavaExternalObjectType extends ExternalObjectType {
      * @return true if the item is an instance of this type; false otherwise
      */
     @Override
+    @CSharpReplaceBody(code = "return item.getGenre() == Saxon.Hej.om.Genre.EXTERNAL && javaClass.IsAssignableFrom(item.GetType().GetGenericArguments()[0]);")
     public boolean matches(/*@NotNull*/ Item item /*@NotNull*/) {
         if (item.getGenre() == Genre.EXTERNAL) {
             Object obj = ((ObjectValue<?>) item).getObject();
